@@ -1,0 +1,246 @@
+/* =====================================================================
+   formularios.css — Laboratorio 3 · Biblioteca Universitaria
+   E03: Estilos del formulario de solicitud de préstamo.
+
+   1. Grupos de campos
+   2. Campos de texto, fecha y área de texto
+   3. Dos columnas desde 48em
+   4. Grupo de ejemplares
+   5. Casillas de las condiciones
+   6. Estados de validación
+   7. Botones
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Grupos de campos
+   --------------------------------------------------------------------- */
+
+form {
+    display: grid;
+    gap: var(--e3);
+}
+
+form > fieldset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e2);
+    min-width: 0;
+    padding: var(--e3);
+    border: 1px solid var(--texto-suave);
+    border-radius: var(--radio);
+    background-color: var(--superficie);
+}
+
+form > fieldset > legend {
+    padding-inline: var(--e1);
+    color: var(--tinta);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+form > fieldset > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e0);
+    min-width: 0;
+}
+
+form > fieldset > div > label {
+    font-weight: 700;
+}
+
+form > fieldset > fieldset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--e2);
+    min-width: 0;
+    padding: var(--e2);
+    border: 1px solid var(--texto-suave);
+    border-radius: var(--radio);
+}
+
+form > fieldset > fieldset > legend {
+    padding-inline: var(--e1);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+}
+
+form p[id^="ayuda"] {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------
+   2. Campos de texto, fecha y área de texto
+   --------------------------------------------------------------------- */
+
+form input:not([type="radio"]):not([type="checkbox"]),
+form textarea {
+    width: 100%;
+    max-width: 35rem;
+    min-height: 44px;
+    padding: var(--e1) var(--e2);
+    border: 1px solid var(--texto-suave);
+    border-radius: var(--radio);
+    background-color: var(--fondo);
+    color: var(--tinta);
+    font: inherit;
+}
+
+form textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+form input:focus-visible,
+form textarea:focus-visible {
+    outline: 3px solid var(--primario);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   3. Dos columnas desde 48em
+   --------------------------------------------------------------------- */
+
+@media (width >= 48em) {
+    form > fieldset {
+        grid-template-columns: 13rem minmax(0, 1fr);
+        column-gap: var(--e3);
+        align-items: start;
+    }
+
+    form > fieldset > div {
+        grid-column: 1 / -1;
+        grid-template-columns: 13rem minmax(0, 1fr);
+        column-gap: var(--e3);
+        align-items: start;
+    }
+
+    form > fieldset > div > label {
+        grid-column: 1;
+    }
+
+    form > fieldset > div > input,
+    form > fieldset > div > textarea {
+        grid-column: 2;
+    }
+
+    form > fieldset > fieldset {
+        grid-column: 1 / -1;
+    }
+
+    form > fieldset > fieldset > div {
+        grid-column: auto;
+    }
+
+    form > fieldset > div:has(> input[type="checkbox"]) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   4. Grupo de ejemplares
+   --------------------------------------------------------------------- */
+
+form > fieldset > fieldset > div {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--e1);
+}
+
+form input[type="radio"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--primario);
+}
+
+form input[type="radio"]:disabled + label {
+    color: var(--texto-suave);
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+form > fieldset > fieldset > p {
+    grid-column: 1 / -1;
+}
+
+@media (width >= 48em) {
+    form > fieldset > fieldset {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    form > fieldset > fieldset > legend,
+    form > fieldset > fieldset > p {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   5. Casillas de las condiciones
+   --------------------------------------------------------------------- */
+
+form input[type="checkbox"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--primario);
+}
+
+form > fieldset:last-of-type > div:has(> input[type="checkbox"]) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--e1);
+}
+
+form > fieldset:last-of-type > div:has(> input[type="checkbox"]) label {
+    flex: 1;
+}
+
+/* ---------------------------------------------------------------------
+   6. Estados: inválido después de interactuar
+   --------------------------------------------------------------------- */
+
+form input:user-invalid,
+form textarea:user-invalid {
+    border: 2px solid var(--error);
+}
+
+form input:user-invalid:focus-visible,
+form textarea:user-invalid:focus-visible {
+    outline-color: var(--error);
+}
+
+/* ---------------------------------------------------------------------
+   7. Botones
+   --------------------------------------------------------------------- */
+
+form button {
+    min-height: 44px;
+    padding: var(--e1) var(--e3);
+    border: 2px solid var(--primario);
+    border-radius: var(--radio);
+    background-color: var(--primario);
+    color: var(--superficie);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+form button:hover {
+    filter: brightness(0.9);
+}
+
+form button:focus-visible {
+    outline: 3px solid var(--primario);
+    outline-offset: 3px;
+}
+
+form button[type="reset"] {
+    background-color: transparent;
+    color: var(--primario);
+}
