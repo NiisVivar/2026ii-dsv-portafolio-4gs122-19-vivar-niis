@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'">
+
+    <meta name="description" content="Catálogo de la Colección General y préstamos activos de la Biblioteca Universitaria.">
+    <meta name="author" content="Equipo 05 - Grupo 4GS122">
+
+    <title>Catálogo y préstamos | Biblioteca Universitaria</title>
+
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+    <link rel="stylesheet" type="text/css" href="assets/css/base.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/tablas.css">
+
+    <!-- Laboratorio 4 -->
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
+    <script src="assets/js/catalogo.js" defer></script>
+    <script src="assets/js/prestamos.js" defer></script>
+</head>
+
+<body>
+    <a href="#contenido">Saltar al contenido</a>
+
+    <header>
+        <img src="assets/img/logo-biblioteca.svg" alt="">
+
+        <hgroup>
+            <h1>Biblioteca Universitaria</h1>
+            <p>Tu espacio de conocimiento y aprendizaje</p>
+        </hgroup>
+
+        <p>
+            Equipo 05 - Grupo 4GS122:
+            4GS122-14 Peñalba Aaron,
+            4GS122-05 Bethancourt-Fernando,
+            4GS122-19 Vivar-Niis.
+        </p>
+    </header>
+
+   <nav id="menu" aria-label="Navegación del sitio">
+    <h2>La biblioteca</h2>
+    <ul>
+        <li>
+            <a href="index.html">Préstamo a domicilio</a>
+        </li>
+    </ul>
+</nav>
+
+    <main id="contenido">
+
+        <!-- =========================================
+             SECCIÓN 1: CATÁLOGO DE LIBROS
+        ========================================== -->
+
+        <section id="catalogo">
+    <h2>Catálogo de la Colección General</h2>
+
+    <p id="estado-catalogo" class="estado" role="status"></p>
+
+    <p>
+        Consulta los libros disponibles para préstamo a domicilio.
+        Los ejemplares e.1 están reservados para consulta en sala.
+    </p>
+
+    <div tabindex="0" role="region" aria-labelledby="caption-catalogo">
+
+        <table>
+            <caption id="caption-catalogo">
+                Libros de la Colección General y disponibilidad
+            </caption>
+
+            <colgroup>
+                <col span="3">
+            </colgroup>
+
+            <colgroup>
+                <col>
+            </colgroup>
+
+            <colgroup>
+                <col span="2">
+            </colgroup>
+
+            <thead>
+                <tr>
+                    <th scope="col" rowspan="2" id="cat-titulo">Título</th>
+                    <th scope="col" rowspan="2" id="cat-autor">Autor</th>
+                    <th scope="col" rowspan="2" id="cat-anio">Año</th>
+                    <th scope="col" rowspan="2" id="ej-sala">En sala (e.1)</th>
+                    <th scope="colgroup" colspan="2" id="ej-dom">
+                        A domicilio (e.2 en adelante)
+                    </th>
+                </tr>
+
+                <tr>
+                    <th scope="col" id="ej-dom-total">Ejemplares</th>
+                    <th scope="col" id="ej-dom-disp">Disponibles</th>
+                </tr>
+            </thead>
+
+            <tbody id="cuerpo-catalogo"></tbody>
+        </table>
+
+    </div>
+</section>
+
+        <!-- =========================================
+             SECCIÓN 2: MIS PRÉSTAMOS
+        ========================================== -->
+
+        <section id="mis-prestamos">
+    <h2>Mis préstamos</h2>
+
+    <p id="estado-prestamos" class="estado" role="status"></p>
+
+    <p>
+        Consulta los préstamos activos de tu cuenta y las fechas
+        establecidas para devolver los ejemplares.
+    </p>
+
+    <div tabindex="0" role="region" aria-labelledby="caption-prestamos">
+
+        <table aria-describedby="nota-renovaciones">
+            <caption id="caption-prestamos">
+                Préstamos activos de la cuenta de ejemplo
+            </caption>
+
+            <thead>
+                <tr>
+                    <th scope="col" id="prest-titulo">Título</th>
+                    <th scope="col" id="prest-ejemplar">Ejemplar</th>
+                    <th scope="col" id="prest-fecha">Prestado el</th>
+                    <th scope="col" id="prest-devolucion">Devolver el</th>
+                    <th scope="col" id="prest-renovaciones">Renovaciones</th>
+                    <th scope="col">Renovar</th>
+                </tr>
+            </thead>
+
+            <tbody id="cuerpo-prestamos"></tbody>
+
+            <tfoot>
+                <tr>
+                    <th scope="row" colspan="5">Préstamos activos</th>
+                    <td id="total-prestamos">0</td>
+                </tr>
+            </tfoot>
+        </table>
+
+    </div>
+
+    <p id="nota-renovaciones">
+        Cada préstamo permite un máximo de tres renovaciones.
+    </p>
+
+    <p id="aviso-renovacion" class="aviso" aria-live="polite"></p>
+</section>
+    </main>
+
+    <footer>
+        <address>
+            Biblioteca Universitaria, Ciudad de Panamá, Panamá.
+        </address>
+
+        <p>
+            Última actualización:
+            <time datetime="2026-11-20">20 de noviembre de 2026</time>
+        </p>
+
+        <p>
+            <a href="#">Volver arriba</a>
+        </p>
+
+        <p>
+            Los datos y la información presentados en este sitio son ficticios
+            y tienen fines académicos.
+        </p>
+    </footer>
+
+</body>
+</html>

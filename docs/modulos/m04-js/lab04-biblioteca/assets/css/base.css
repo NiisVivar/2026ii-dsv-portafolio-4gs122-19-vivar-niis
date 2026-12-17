@@ -1,0 +1,357 @@
+/* =====================================================================
+   base.css — Laboratorio 3 · Biblioteca Universitaria (integrante A)
+   Lo común a las tres páginas: variables, tipografía, cabecera, menú,
+   distribución general y pie. Diseño Mobile First.
+
+   1. Variables de diseño
+   2. Fuente de los títulos
+   3. Base del documento
+   4. Enlace para saltar al contenido y foco visible
+   5. Cabecera
+   6. Menú del sitio
+   7. Distribución general con Grid
+   8. Contenido: secciones, listas, cita y lateral
+   9. Pie
+   10. Preferencias del usuario
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Variables de diseño
+   --------------------------------------------------------------------- */
+
+:root {
+    color-scheme: light;
+
+    --fondo: #FAF7F0;
+    --superficie: #FFFFFF;
+    --tinta: #1F2A44;
+    --texto-suave: #5B6070;
+    --primario: #8C2F39;
+    --acento: #C9A227;
+    --error: #B42318;
+
+    --fuente-titulos: "Lora", Georgia, serif;
+    --fuente-cuerpo: Arial, Helvetica, sans-serif;
+
+    --e0: 0.25rem;
+    --e1: 0.5rem;
+    --e2: 1rem;
+    --e3: 1.5rem;
+    --e4: 2rem;
+    --e5: 3rem;
+
+    --radio: 0.5rem;
+    --ancho-contenido: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --fondo: #171C27;
+        --superficie: #222A3A;
+        --tinta: #E8E6E1;
+        --texto-suave: #AAB0BD;
+        --primario: #F0A7AE;
+        --acento: #C9A227;
+        --error: #FF8A80;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   2. Fuente de los títulos
+   --------------------------------------------------------------------- */
+
+@font-face {
+    font-family: "Lora";
+    src: url("../fonts/lora-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ---------------------------------------------------------------------
+   3. Base del documento
+   --------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--tinta);
+    font-family: var(--fuente-cuerpo);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--tinta);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+}
+
+h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p,
+li,
+dd,
+blockquote {
+    max-width: 65ch;
+}
+
+a {
+    color: var(--primario);
+}
+
+a:hover {
+    text-decoration-thickness: 0.15em;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------------------------------------------------------------------
+   4. Enlace para saltar al contenido y foco visible
+   --------------------------------------------------------------------- */
+
+body > a:first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    padding: var(--e1) var(--e2);
+    background-color: var(--superficie);
+    color: var(--primario);
+    transform: translateY(-150%);
+}
+
+body > a:first-child:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid var(--primario);
+    outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------
+   5. Cabecera
+   --------------------------------------------------------------------- */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e2);
+    padding: var(--e3);
+    background-color: var(--tinta);
+    color: var(--fondo);
+}
+
+header img {
+    width: 4.5rem;
+    height: 4.5rem;
+    object-fit: contain;
+}
+
+header hgroup {
+    flex: 1 1 12rem;
+    margin: 0;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--fondo);
+}
+
+header hgroup p {
+    margin: var(--e0) 0 0;
+    color: var(--fondo);
+}
+
+header > p {
+    flex: 1 1 100%;
+    margin: 0;
+    color: var(--fondo);
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------------
+   6. Menú del sitio
+   --------------------------------------------------------------------- */
+
+nav {
+    background-color: var(--superficie);
+    border-bottom: 1px solid var(--texto-suave);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--e1);
+    margin: 0 auto;
+    padding: var(--e1);
+    max-width: var(--ancho-contenido);
+    list-style: none;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: var(--e1) var(--e2);
+    border-radius: var(--radio);
+    color: var(--primario);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background-color: var(--primario);
+    color: var(--superficie);
+}
+
+@media (prefers-color-scheme: dark) {
+    nav a:hover,
+    nav a[aria-current="page"] {
+        color: var(--fondo);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   7. Distribución general con Grid
+   --------------------------------------------------------------------- */
+
+main {
+    width: min(100% - 2rem, var(--ancho-contenido));
+    margin: var(--e4) auto;
+}
+
+@media (width >= 64em) {
+    main:has(> aside) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 18rem;
+        column-gap: var(--e4);
+        align-items: start;
+    }
+
+    main > aside {
+        grid-column: 2;
+        grid-row: 1 / span 4;
+        position: sticky;
+        top: var(--e2);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   8. Contenido: secciones, listas, cita y lateral
+   --------------------------------------------------------------------- */
+
+section {
+    margin-bottom: var(--e4);
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+dfn {
+    font-weight: 700;
+    font-style: normal;
+}
+
+abbr {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+}
+
+blockquote {
+    margin: var(--e3) 0;
+    padding: var(--e2) var(--e3);
+    border-left: 4px solid var(--primario);
+    background-color: var(--superficie);
+    border-radius: 0 var(--radio) var(--radio) 0;
+}
+
+aside {
+    padding: var(--e3);
+    margin-bottom: var(--e3);
+    border: 1px solid var(--texto-suave);
+    border-radius: var(--radio);
+    background-color: var(--superficie);
+}
+
+aside h2,
+aside h3 {
+    margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------
+   9. Pie
+   --------------------------------------------------------------------- */
+
+footer {
+    padding: var(--e3);
+    background-color: var(--tinta);
+    color: var(--fondo);
+    text-align: center;
+}
+
+footer address {
+    font-style: normal;
+}
+
+footer p {
+    margin: var(--e1) auto;
+}
+
+footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--fondo);
+}
+
+footer a:hover {
+    color: var(--acento);
+}
+
+/* ---------------------------------------------------------------------
+   10. Preferencias del usuario
+   --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
