@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'self'">
+
+    <meta name="description" content="Catálogo de la Colección General y préstamos activos de la Biblioteca Universitaria.">
+    <meta name="author" content="Equipo 05 - Grupo 4GS122">
+
+    <title>Catálogo y préstamos | Biblioteca Universitaria</title>
+
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" type="text/css" href="assets/css/base.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/tablas.css">
+</head>
+
+<body>
+    <a href="#contenido">Saltar al contenido</a>
+
+    <header>
+        <img src="assets/img/logo-biblioteca.svg" alt="">
+
+        <hgroup>
+            <h1>Biblioteca Universitaria</h1>
+            <p>Tu espacio de conocimiento y aprendizaje</p>
+        </hgroup>
+
+        <p>
+            Equipo 05 - Grupo 4GS122:
+            4GS122-14 Peñalba Aaron,
+            4GS122-05 Bethancourt-Fernando,
+            4GS122-19 Vivar-Niis.
+        </p>
+    </header>
+
+    <nav aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html">Préstamo a domicilio</a></li>
+            <li><a href="catalogo.html" aria-current="page">Catálogo y préstamos</a></li>
+            <li><a href="prestamo.html">Solicitar un préstamo</a></li>
+        </ul>
+    </nav>
+
+    <main id="contenido">
+
+        <!-- =========================================
+             SECCIÓN 1: CATÁLOGO DE LIBROS
+        ========================================== -->
+
+        <section id="catalogo">
+            <h2>Catálogo de la Colección General</h2>
+
+            <p>
+                Consulta los libros disponibles para préstamo a domicilio.
+                Los ejemplares e.1 están reservados para consulta en sala.
+            </p>
+
+            <div tabindex="0" role="region" aria-labelledby="caption-catalogo">
+
+                <table>
+                    <caption id="caption-catalogo">
+                        Libros de la Colección General y disponibilidad
+                    </caption>
+
+                    <!-- Tres grupos de columnas -->
+                    <colgroup>
+                        <col span="3">
+                    </colgroup>
+
+                    <colgroup>
+                        <col>
+                    </colgroup>
+
+                    <colgroup>
+                        <col span="2">
+                    </colgroup>
+
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2" id="cat-titulo">Título</th>
+                            <th scope="col" rowspan="2" id="cat-autor">Autor</th>
+                            <th scope="col" rowspan="2" id="cat-anio">Año</th>
+                            <th scope="col" rowspan="2" id="ej-sala">En sala (e.1)</th>
+                            <th scope="colgroup" colspan="2" id="ej-dom">
+                                A domicilio (e.2 en adelante)
+                            </th>
+                        </tr>
+
+                        <tr>
+                            <th scope="col" id="ej-dom-total">Ejemplares</th>
+                            <th scope="col" id="ej-dom-disp">Disponibles</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row" id="libro-clean">
+                                <cite>Clean Code</cite>
+                            </th>
+                            <td headers="cat-autor libro-clean">Robert C. Martin</td>
+                            <td headers="cat-anio libro-clean">2008</td>
+                            <td headers="ej-sala libro-clean">1</td>
+                            <td headers="ej-dom ej-dom-total libro-clean">3</td>
+                            <td headers="ej-dom ej-dom-disp libro-clean">2</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" id="libro-eloquent">
+                                <cite>Eloquent JavaScript</cite>
+                            </th>
+                            <td headers="cat-autor libro-eloquent">Marijn Haverbeke</td>
+                            <td headers="cat-anio libro-eloquent">2024</td>
+                            <td headers="ej-sala libro-eloquent">1</td>
+                            <td headers="ej-dom ej-dom-total libro-eloquent">2</td>
+                            <td headers="ej-dom ej-dom-disp libro-eloquent" class="agotado">0</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" id="libro-html">
+                                <cite>HTML and CSS: Design and Build Websites</cite>
+                            </th>
+                            <td headers="cat-autor libro-html">Jon Duckett</td>
+                            <td headers="cat-anio libro-html">2011</td>
+                            <td headers="ej-sala libro-html">1</td>
+                            <td headers="ej-dom ej-dom-total libro-html">4</td>
+                            <td headers="ej-dom ej-dom-disp libro-html">3</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" id="libro-bases">
+                                <cite>Fundamentos de bases de datos</cite>
+                            </th>
+                            <td headers="cat-autor libro-bases">Abraham Silberschatz</td>
+                            <td headers="cat-anio libro-bases">2014</td>
+                            <td headers="ej-sala libro-bases">1</td>
+                            <td headers="ej-dom ej-dom-total libro-bases">2</td>
+                            <td headers="ej-dom ej-dom-disp libro-bases">1</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" id="libro-ingenieria">
+                                <cite>Ingeniería del software</cite>
+                            </th>
+                            <td headers="cat-autor libro-ingenieria">Ian Sommerville</td>
+                            <td headers="cat-anio libro-ingenieria">2011</td>
+                            <td headers="ej-sala libro-ingenieria">1</td>
+                            <td headers="ej-dom ej-dom-total libro-ingenieria">3</td>
+                            <td headers="ej-dom ej-dom-disp libro-ingenieria">1</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECCIÓN 2: MIS PRÉSTAMOS
+        ========================================== -->
+
+        <section id="mis-prestamos">
+            <h2>Mis préstamos</h2>
+
+            <p>
+                Consulta los préstamos activos de tu cuenta y las fechas
+                establecidas para devolver los ejemplares.
+            </p>
+
+            <div tabindex="0" role="region" aria-labelledby="caption-prestamos">
+
+                <table aria-describedby="nota-renovaciones">
+                    <caption id="caption-prestamos">
+                        Préstamos activos de la cuenta de ejemplo
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col" id="prest-titulo">Título</th>
+                            <th scope="col" id="prest-ejemplar">Ejemplar</th>
+                            <th scope="col" id="prest-fecha">Prestado el</th>
+                            <th scope="col" id="prest-devolucion">Devolver el</th>
+                            <th scope="col" id="prest-renovaciones">Renovaciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <th scope="row" id="prest-clean">
+                                <cite>Clean Code</cite>
+                            </th>
+                            <td headers="prest-ejemplar prest-clean">e.2</td>
+                            <td headers="prest-fecha prest-clean">
+                                <time datetime="2026-11-03">3 nov. 2026</time>
+                            </td>
+                            <td headers="prest-devolucion prest-clean">
+                                <time datetime="2026-11-24">24 nov. 2026</time>
+                            </td>
+                            <td headers="prest-renovaciones prest-clean">1 de 3</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" id="prest-bases">
+                                <cite>Fundamentos de bases de datos</cite>
+                            </th>
+                            <td headers="prest-ejemplar prest-bases">e.3</td>
+                            <td headers="prest-fecha prest-bases">
+                                <time datetime="2026-10-20">20 oct. 2026</time>
+                            </td>
+                            <td headers="prest-devolucion prest-bases">
+                                <time datetime="2026-11-27">27 nov. 2026</time>
+                            </td>
+                            <td headers="prest-renovaciones prest-bases" class="limite">3 de 3</td>
+                        </tr>
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <th scope="row" colspan="4">Préstamos activos</th>
+                            <td>2</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+
+            <p id="nota-renovaciones">
+                Cada préstamo permite un máximo de tres renovaciones.
+                El préstamo de <cite>Fundamentos de bases de datos</cite>
+                ya alcanzó el límite de tres renovaciones, por lo que
+                no admite renovaciones adicionales.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <address>
+            Biblioteca Universitaria, Ciudad de Panamá, Panamá.
+        </address>
+
+        <p>
+            Última actualización:
+            <time datetime="2026-11-20">20 de noviembre de 2026</time>
+        </p>
+
+        <p>
+            <a href="#">Volver arriba</a>
+        </p>
+
+        <p>
+            Los datos y la información presentados en este sitio son ficticios
+            y tienen fines académicos.
+        </p>
+    </footer>
+
+</body>
+</html>
