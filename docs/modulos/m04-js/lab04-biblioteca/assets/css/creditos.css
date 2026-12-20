@@ -1,0 +1,119 @@
+/* =====================================================================
+   creditos.css — Página de créditos · Biblioteca Universitaria
+
+   Estilos específicos:
+   1. Tarjetas del equipo
+   2. Información del proyecto
+   3. Fuentes y licencias
+
+   Utiliza las variables definidas en base.css.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. Tarjetas del equipo
+   --------------------------------------------------------------------- */
+
+.tarjetas-equipo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--e3);
+    margin-top: var(--e3);
+}
+
+.tarjeta-integrante {
+    padding: var(--e3);
+    background-color: var(--superficie);
+    border: 1px solid var(--texto-suave);
+    border-top: 4px solid var(--primario);
+    border-radius: var(--radio);
+}
+
+.tarjeta-integrante h3 {
+    margin-top: 0;
+    margin-bottom: var(--e0);
+    color: var(--primario);
+}
+
+.tarjeta-integrante .codigo {
+    display: inline-block;
+    margin-top: 0;
+    padding: var(--e0) var(--e1);
+    background-color: var(--fondo);
+    border: 1px solid var(--acento);
+    border-radius: var(--radio);
+    font-weight: 700;
+}
+
+.tarjeta-integrante h4 {
+    margin-bottom: var(--e1);
+}
+
+.tarjeta-integrante ul {
+    padding-left: var(--e3);
+}
+
+.tarjeta-integrante li {
+    margin-bottom: var(--e1);
+}
+
+.tarjeta-integrante a {
+    display: inline-block;
+    padding: var(--e1) var(--e2);
+    border: 1px solid var(--primario);
+    border-radius: var(--radio);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tarjeta-integrante a:hover {
+    background-color: var(--primario);
+    color: var(--superficie);
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Información del proyecto
+   --------------------------------------------------------------------- */
+
+#proyecto dl {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr);
+    gap: var(--e1) var(--e2);
+    padding: var(--e3);
+    background-color: var(--superficie);
+    border-radius: var(--radio);
+}
+
+#proyecto dt {
+    font-weight: 700;
+}
+
+#proyecto dd {
+    margin: 0;
+}
+
+#proyecto h3 {
+    margin-top: var(--e3);
+}
+
+#proyecto ul {
+    padding-left: var(--e3);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. Fuentes y licencias
+   --------------------------------------------------------------------- */
+
+#fuentes h3 {
+    margin-top: var(--e3);
+}
+
+#fuentes h3:first-of-type {
+    margin-top: var(--e2);
+}
+
+#fuentes a {
+    font-weight: 700;
+}
